@@ -1,0 +1,6 @@
+{
+  "name": "轨迹出行",
+  "description": "记录和绘制用户的出行运动轨迹，支持多种出行方式，并精准统计每次行程的时间、速度和距离等维度数据。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
