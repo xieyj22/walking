@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.*
 import kotlin.random.Random
+import com.example.BuildConfig
 
 enum class TrackerState {
     IDLE,
@@ -82,8 +83,12 @@ class TripTrackerManager(private val context: Context) {
     private val prefs = context.getSharedPreferences("trip_tracker_prefs", Context.MODE_PRIVATE)
 
     init {
-        _amapKey.value = prefs.getString("amap_api_key", "") ?: ""
-        _useAmapView.value = prefs.getBoolean("use_amap_view", false)
+        // Fall back to the build-time-injected AMAP key (BuildConfig.AMAP_KEY, supplied via
+        // .env through the secrets plugin) when the user hasn't set their own in-app. Lets a
+        // fresh install ship with a working AMap key without exposing it in source.
+        val savedKey = prefs.getString("amap_api_key", null)
+        _amapKey.value = if (!savedKey.isNullOrBlank()) savedKey else BuildConfig.AMAP_KEY
+        _useAmapView.value = prefs.getBoolean("use_amap_view", true) // default ON so the map works out of the box
         _isSimulationMode.value = prefs.getBoolean("is_simulation_mode", true)
     }
 
